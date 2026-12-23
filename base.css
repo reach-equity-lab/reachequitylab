@@ -1,0 +1,45 @@
+/* Shared by every variant: reset, skip link, beta note, placeholders and form
+   mechanics. Each variant's styles.css sets type, colour and layout. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 16px; top: 8px; z-index: 10; padding: 8px 12px; background: #fff; color: #1A1D21; }
+:focus-visible { outline: 2px solid #113B78; outline-offset: 2px; }
+
+/* Placeholders to confirm before launch: grep -rn 'class="tbc"' variants */
+mark.tbc { background: #F6E3BF; color: inherit; padding: 0 2px; }
+
+.beta-note {
+  padding: 8px 16px;
+  border-bottom: 1px solid #DDE1E7;
+  background: #F4F5F7;
+  color: #1A1D21;
+  font: 400 14px/1.4 "Public Sans", system-ui, sans-serif;
+}
+.beta-note a { color: #113B78; }
+
+.photo-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: 16px;
+  border: 1px solid #DDE1E7;
+  background: #F4F5F7;
+  text-align: center;
+}
+
+.form { display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field input, .field textarea { width: 100%; font: inherit; color: inherit; }
+.field textarea { resize: vertical; }
+.btn { cursor: pointer; font: inherit; }
+.btn:disabled { cursor: progress; opacity: 0.7; }
+.form-status:empty { display: none; }
+.form-status[data-state="error"] { color: #A1261B; }
+.form-status[data-state="ok"] { color: #1E6B3A; }
